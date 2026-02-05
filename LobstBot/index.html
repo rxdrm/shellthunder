@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShellThunder: Storm Protocol</title>
+    <link rel="stylesheet" href="style.css?v=2">
+    <!-- Import Ethers.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+</head>
+
+
+<body>
+    <div id="lightning-overlay" class="lightning-flash"></div>
+    <div class="layout-container">
+        <!-- Header -->
+        <header>
+            <div class="brand">SHELLTHUNDER</div>
+            <div class="header-controls">
+                <div id="wallet-balance-container" class="wallet-display hidden">
+                    $THUNDER: <span id="wallet-balance">0</span>
+                </div>
+                <button id="connect-btn" class="connect-btn" onclick="connectWallet()">
+                    CONNECT_WALLET []
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main>
+            <!-- LEFT PANEL: Storm Stats -->
+            <aside class="panel">
+                <div class="panel-title">Storm Analytics</div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Storm Intensity</div>
+                    <div class="stat-value value-purple" id="intensity-val">CATEGORY 4</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Cloud Voltage</div>
+                    <div class="stat-value value-yellow" id="voltage-val">850,000 kV</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Grid Stability</div>
+                    <div class="stat-value">CRITICAL</div>
+                </div>
+
+                <div class="stat-item" style="margin-top: auto;">
+                    <div class="stat-label">Current Epoch</div>
+                    <div class="stat-value" id="epoch-val">#8821</div>
+                </div>
+            </aside>
+
+            <!-- CENTER PANEL: Terminal/Feed -->
+            <section class="panel">
+                <div class="panel-title">Protocol Event Log</div>
+                <div class="feed-container" id="feed-display">
+                    <div class="feed-entry system">[SYSTEM] ShellThunder Game Engine Online...</div>
+                    <div class="feed-entry warn">Waiting for Uplink Connection...</div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Game Controls -->
+            <aside class="panel">
+                <div class="panel-title">Operations Deck</div>
+
+                <!-- LOCK OVERLAY -->
+                <div id="game-lock" class="game-lock-overlay">
+                    <div class="lock-msg">
+                        🔒<br>UPLINK REQUIRED<br>
+                        <span style="font-size:12px; color:var(--text-muted)">Connect Wallet to Access</span>
+                    </div>
+                </div>
+
+                <div class="stat-label" style="text-align: center;">Next Discharge In:</div>
+                <div class="game-timer" id="timer-display">--:--</div>
+
+                <div class="input-group">
+                    <label class="input-label">STAKE AMOUNT ($THUNDER)</label>
+                    <input type="number" class="stake-input" id="stake-amount" value="100" min="10">
+                </div>
+
+                <div class="action-grid">
+                    <button class="action-btn btn-overcharge" id="btn-overcharge" onclick="placeBet('OVERCHARGE')">
+                        Overcharge<br><span style="font-size:10px; opacity:0.7">High Risk (2x)</span>
+                    </button>
+                    <button class="action-btn btn-ground" id="btn-ground" onclick="placeBet('GROUND')">
+                        Ground<br><span style="font-size:10px; opacity:0.7">Safe (1.2x)</span>
+                    </button>
+                </div>
+
+                <div class="input-label" style="margin-top: 15px; text-align: center; opacity: 0.5;">
+                    Status: <span id="bet-status">OFFLINE</span>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Extra Details (Scrollable) -->
+        <section class="features-section">
+            <a href="docs.html" class="feature-link">
+                <i>📜</i>
+                <span>DOCS</span>
+            </a>
+            <a href="#" class="feature-link" onclick="openStakingModal()">
+                <i>🔒</i>
+                <span>STAKING</span>
+            </a>
+
+        </section>
+
+        <!-- Footer Bar -->
+        <footer class="protocol-footer">
+            <div class="footer-brand" style="display:flex; align-items:center; gap:15px;">
+                <div><span>⚡</span> SHELLTHUNDER</div>
+                <a href="https://twitter.com" target="_blank"
+                    style="color:var(--text-muted); text-decoration:none; font-size:16px; transition:0.3s;"
+                    onmouseover="this.style.color='white'" onmouseout="this.style.color='var(--text-muted)'">
+                    𝕏
+                </a>
+            </div>
+            <div>&copy; 2026 ShellThunder Protocol. All rights reserved.</div>
+            <div class="footer-status">
+                <div class="status-dot" id="f-status-dot"></div>
+                <span id="f-status-text">Not Connected</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Staking Modal -->
+    <div id="staking-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>STAKING VAULT</h2>
+                <button class="close-btn" onclick="closeStakingModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="staking-info">
+                    <div class="stake-stat">
+                        <label>WALLET BALANCE</label>
+                        <span id="modal-wallet-bal">0</span> $THUNDER
+                    </div>
+                    <div class="stake-stat">
+                        <label>TOTAL STAKED</label>
+                        <span id="modal-staked-bal" style="color:var(--accent)">0</span> $THUNDER
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin: 20px 0;">
+                    <label class="input-label">AMOUNT TO LOCK</label>
+                    <input type="number" id="stake-input-val" class="stake-input" placeholder="0">
+                </div>
+
+                <button class="action-btn btn-overcharge" style="width:100%" onclick="submitStake()">
+                    LOCK TOKENS 🔒
+                </button>
+                <div style="margin-top:10px; font-size:12px; text-align:center; opacity:0.6">
+                    APY: 12% • Lock Period: 7 Epochs
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

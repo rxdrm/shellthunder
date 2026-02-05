@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShellThunder: Documentation</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .docs-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1,
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: var(--accent);
+            margin-top: 30px;
+        }
+
+        p,
+        li {
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout-container">
+        <div class="docs-container">
+            <a href="index.html" class="back-btn">← RETURN TO TERMINAL</a>
+
+            <h1>PROTOCOL DOCUMENTATION</h1>
+
+            <h2>1. OVERVIEW</h2>
+            <p><strong>ShellThunder Protocol</strong> is a decentralized high-frequency atmospheric prediction market.
+                Users
+                stake <strong>$THUNDER</strong> tokens to capitalize on storm anomalies via the immutable Storm Engine.
+            </p>
+
+            <h2>2. HOW TO CONNECT</h2>
+            <p>To access the ShellThunder Uplink, you must have a Web3-compatible wallet installed.</p>
+            <ul>
+                <li><strong>Step 1:</strong> Install <a href="https://metamask.io" target="_blank"
+                        style="color:var(--accent)">MetaMask</a> browser extension.</li>
+                <li><strong>Step 2:</strong> Refresh this page.</li>
+                <li><strong>Step 3:</strong> Click <strong>[CONNECT_WALLET]</strong> in the top right.</li>
+                <li><strong>Step 4:</strong> Approve the connection request in your wallet.</li>
+            </ul>
+
+            <h2>3. GAME MECHANICS</h2>
+            <p>The Storm Engine generates entropy every 30 seconds.</p>
+            <ul>
+                <li><strong>OVERCHARGE (High Risk):</strong> Bets on a Voltage Surge. Pays <strong>2x</strong>.</li>
+                <li><strong>GROUND (Low Risk):</strong> Bets on Stability. Pays <strong>1.2x</strong>.</li>
+            </ul>
+
+            <h2>4. TOKENOMICS</h2>
+            <p>Ticker: <code>$THUNDER</code><br>
+                Max Supply: <strong>1,000,000,000</strong><br>
+                Utility: Staking, Governance, and Storm Stabilization.</p>
+
+            <div style="margin-top: 50px; text-align: center; opacity: 0.5; font-size: 12px;">
+                SECURE DOCUMENT // CLASSIFIED LEVEL 4 <br> SHELLTHUNDER NETWORK
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
